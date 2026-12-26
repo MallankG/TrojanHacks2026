@@ -10,7 +10,6 @@ cycle_3 is retired: its train-graph count let train rows see later train edges; 
     python -m ml.ibm.rules --cache ml/artifacts/ibm/cache --out ml/artifacts/ibm
 """
 import numpy as np
-import pandas as pd
 
 from .common import cli, evaluate_and_save, load_cache
 

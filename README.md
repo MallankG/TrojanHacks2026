@@ -3,6 +3,20 @@
 Governed financial-crime investigation layer: data quality and lineage → risk models and typology rules →
 money-flow graph → multi-agent case copilot (local LLM) → human review and audit trail.
 
+In plain words: TraceLayer helps a bank's investigators spot suspicious money movement (such as money
+laundering), follow the money between accounts on a graph, and write up each case with an AI helper,
+while a person makes every final decision and every step is logged.
+
+Built at TrojanHacks 2026 by a team of four, where it placed in the **Top 3 of the Financial track**.
+All demo data is synthetic.
+
+## Why
+
+Financial-crime teams work across many tools: one checks the incoming data, another scores risk, another
+draws the money flow, and case notes are written by hand. Alerts pile up and it is hard to show why a
+decision was made. TraceLayer puts these steps in one place, with clear evidence and an audit trail
+(a record of who did what and when).
+
 | folder | what | runs as |
 |---|---|---|
 | `frontend/` | Next.js 16 investigation UI | `next dev` on :3000 |
@@ -126,3 +140,20 @@ python -m ml.ibm.gnn --data <HI-Small dir> --out ml/artifacts/ibm --temporal   #
 IBM HI-Small test AUPRC: paper XGBoost 38.46; ours with the paper's config 38.05 ± 0.91 (a faithful
 reproduction). Served, leakage-safe `xgb_temporal`: 44.92. Strict time-respecting GNN: 61.33 (paper GATv2
 64.85); GNN + XGB ensemble: 62.41. Run-by-run ledger: `ml/artifacts/ibm/RUNS.md`; write-up: `RESULTS.md`.
+
+## What I learned
+
+My part was the main graph engine.
+- Building a money-flow graph engine with bounded searches for cycles and repeated patterns, so a
+  query on a large graph stays fast.
+- Avoiding data leakage in time-based models: a model may only learn from transactions that happened
+  before the one it scores.
+- Reproducing a published baseline (XGBoost on the IBM AML dataset) before trying to beat it.
+- Running LLM agents with LangGraph where the output must match a schema, with a fixed template as a
+  fallback when the model is down.
+- Using Postgres row-level security (rules in the database that decide which rows each user can see)
+  for role-based access.
+
+## License
+
+MIT License with Claude Restriction. See [LICENSE](LICENSE).

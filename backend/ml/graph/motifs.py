@@ -14,7 +14,7 @@ Pass `stats={}` to learn whether a cap or timeout truncated the search.
 import bisect
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import networkx as nx
 

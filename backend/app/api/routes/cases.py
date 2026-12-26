@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.api.deps import Limit, Offset, ensure_tenant_ids, page
 from app.core import audit
 from app.core.config import get_settings
-from app.core.db import fetch_by_ids, get_db, get_one, insert_many, to_json, with_actor
+from app.core.db import get_db, get_one, insert_many, to_json, with_actor
 from app.core.errors import NotFound
 from app.core.security import ANY_CALLER, CAN_INVESTIGATE, CAN_INVESTIGATE_OR_SERVICE, CurrentUser
 from app.schemas import CaseAlertsAdd, CaseCreate, CaseUpdate, DecisionIn, EvidenceIn
