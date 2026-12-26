@@ -2,13 +2,12 @@
 import os
 from urllib.parse import urlparse
 from datetime import UTC, datetime
-from decimal import Decimal
 from threading import RLock
 from uuid import uuid5, NAMESPACE_URL
 
 from tracelayer_agents import api
 
-from app.core.db import fetch_by_ids, get_db, get_one, insert_many, with_actor
+from app.core.db import get_db, get_one, insert_many, with_actor
 from app.schemas import AlertBatch
 from ml.graph import GraphLimits, NetworkXGraphAdapter
 from app.services import alerts, cases
