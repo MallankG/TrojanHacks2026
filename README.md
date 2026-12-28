@@ -10,6 +10,10 @@ while a person makes every final decision and every step is logged.
 Built at TrojanHacks 2026 by a team of four, where it placed in the **Top 3 of the Financial track**.
 All demo data is synthetic.
 
+**[Live site](https://tracelayer-five.vercel.app)** · **[Devpost](https://devpost.com/software/tracelayer-matlhk)**
+
+![TraceLayer's landing page: "See the whole path. Trust every number.", with cards for governed data, ranked risk, the money-flow graph and AI drafts that people decide on](docs/images/landing.png)
+
 ## Why
 
 Financial-crime teams work across many tools: one checks the incoming data, another scores risk, another
